@@ -6,8 +6,9 @@ the way). The tone stick is the media.
 
 The board runs with CDJ850_DSP_DEBUG=1, whose 500 ms ESAI counters show
 how much PCM the DSP56371 takes in for what it plays out. Source select
-is marked xfail: the USB/DISC keys do not select sources the way the panel
-names them.
+checks what the firmware does with the USB/DISC keys (docs/cdj400.md,
+"Source keys"): USB toggles between the stick and the disc, and DISC is ignored with no
+disc mechanism modelled.
 """
 import os
 import re
