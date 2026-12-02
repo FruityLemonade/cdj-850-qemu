@@ -161,7 +161,7 @@ def test_manual_loop_in_out(deck):
     """LOOP IN sets the cue point (lights CUE), LOOP OUT closes a loop as
     long as the time between the two presses; RELOOP/EXIT leaves it."""
     assert _rd(deck, LOOP_ACTIVE) == 0
-    deck.mid_track(left=16.0)
+    deck.mid_track()   # TRACK02 is ~20 s, too short to wait for 16 s left
     t_in, at_in = time.monotonic(), deck.seconds(deck.last())
     deck.press(LOOP_IN, settle=0.5)
     try:
@@ -182,7 +182,7 @@ def test_manual_loop_in_out(deck):
 def test_cue_returns_to_the_cue_point(deck):
     """CUE while playing jumps back to the LOOP IN point and waits there;
     PLAY starts from it."""
-    deck.mid_track(left=16.0)
+    deck.mid_track()   # TRACK02 is ~20 s, too short to wait for 16 s left
     cue_at = deck.seconds(deck.last())         # REMAIN counts down: the cue
     deck.press(LOOP_IN, settle=0.3)            # lands up to a press later
     end = time.monotonic() + 20                 # play on 1.5 s past the cue
@@ -204,14 +204,34 @@ def test_back_shows_the_folder(deck):
     assert "ROOT" in deck.text()
 
 
-@pytest.mark.xfail(reason="source keys: 0x0f:0x02 (DISC) is ignored, and 0x0f:0x01 (USB) "
-                          "switches from USB to the empty disc and back (seen 2026-12-02)",
-                   strict=False)
+def _until(cond, secs=20.0):
+    end = time.monotonic() + secs
+    while time.monotonic() < end:
+        if cond():
+            return True
+        time.sleep(0.25)
+    return False
+
+
 def test_source_select(deck):
-    """DISC with no disc shows NO DISC and drops the USB lamp; USB returns."""
-    assert _rd(deck, SOURCE_USB) == 1 and deck.last()[105] & 0x01
+    """USB toggles between the stick and the disc; DISC needs a disc.
+
+    The emulator has no disc mechanism, so DISC (0x0f:0x02) is ignored: the
+    key handler FUN_31022fc4 switches only when the disc state 0x31ED59A4[0]
+    is 4 or 5. With a stick mounted (0x31115636 = 1), USB (0x0f:0x01) on the
+    USB source queues request 6, which parks the USB deck (state 10) and
+    selects the disc (source 0); pressed again it queues request 3, back to
+    USB. See docs/cdj400.md, "Source keys".
+    """
+    assert _rd(deck, ACTIVE_SOURCE) == 2 and deck.last()[105] & 0x01
     deck.press(SRC_DISC, ms=300, settle=3.0)
-    assert _rd(deck, ACTIVE_SOURCE) == 0 and "NO DISC" in deck.text()
-    assert not deck.last()[105] & 0x01
-    deck.press(SRC_USB, ms=300, settle=5.0)
-    assert _rd(deck, SOURCE_USB) == 1 and deck.last()[105] & 0x01
+    assert _rd(deck, ACTIVE_SOURCE) == 2, "DISC switched source with no disc"
+    try:
+        deck.press(SRC_USB, ms=300, settle=0.5)
+        assert _until(lambda: _rd(deck, ACTIVE_SOURCE) == 0), "USB did not leave the stick"
+        assert _until(lambda: not deck.last()[105] & 0x01), "USB lamp stayed on"
+    finally:
+        deck.press(SRC_USB, ms=300, settle=0.5)
+        back = _until(lambda: _rd(deck, ACTIVE_SOURCE) == 2 and _rd(deck, SOURCE_USB) == 1, 30)
+    assert back, "USB did not return to the stick"
+    assert _until(lambda: deck.last()[105] & 0x01), "USB lamp did not come back"
