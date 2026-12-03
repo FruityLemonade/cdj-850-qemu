@@ -242,7 +242,7 @@ class Setup:
             conf.save(self.lay.conf, dict(self.values, CDJ_MODEL=self.model.id))
         if not self.model.is_rig:
             con.info("player: %s (one window; no mods or deck setup%s)"
-                     % (self.model.title, "" if self.model.has_dsp_module else ", no DSP code"))
+                     % (self.model.title, "" if self.model.has_dsp_module else ", no separate DSP module"))
 
     @property
     def fw_dir(self):
@@ -662,7 +662,7 @@ class Setup:
         con, o, lay, m = self.con, self.o, self.lay, self.model
         con.step(5, "DSP module")
         if not m.builds_dsp_module:
-            con.dim("not needed for the %s: its DSP is not emulated" % m.title)
+            con.dim("a separate DSP module is unnecessary for the %s" % m.title)
             return
         if not m.is_rig and firmware.differing_images(self.fw_dir, m):
             con.dim("not built for unsupported firmware: the generator needs the DSP idle loop of the supported update")
