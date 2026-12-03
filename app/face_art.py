@@ -571,6 +571,7 @@ class CDJ850Art(FaceArt):
 # its own module, which is imported only when a face asks for it.
 ART_CLASSES = {
     "cdj850": "face_art:CDJ850Art",
+    "cdj350": "art_cdj350:CDJ350Art",
     "cdj400": "art_cdj400:CDJ400Art",
 }
 

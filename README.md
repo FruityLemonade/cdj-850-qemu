@@ -4,7 +4,7 @@
 
 **Original firmware. Emulated hardware.**
 
-Run original Pioneer DJ firmware across the CDJ and XDJ families, including the experimental CDJ-400 and CDJ-850.
+Run original Pioneer DJ firmware across the CDJ and XDJ families, including the experimental CDJ-400, CDJ-350 and CDJ-850.
 
 [![License: GPL-2.0-or-later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](LICENSE)
 [![Platform: Windows | Linux | macOS](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)](#quick-start)
@@ -105,6 +105,7 @@ show the firmware interface, not a claim of feature parity.
 | **CDJ-900** | 🧪 Experimental | Loads and plays from USB; its display shows the overview, playhead and time. |
 | **CDJ-2000** | 🧪 Experimental | Loads and plays from USB in real time with the DSP module setup builds. PLAY, CUE, tempo and jog work. Two decks link. |
 | **CDJ-850** | 🧪 Experimental | Browses and plays from USB with sound. CUE, loops, tempo fader and jog work. The virtual deck shows the blue display and jog readout. [CDJ-850](#cdj-850) |
+| **CDJ-350** | 🧪 Experimental | USB playback with DSP audio, BPM LOCK, beat loops and a virtual deck with live VFD. [CDJ-350](#cdj-350) |
 | **CDJ-400** | 🧪 Experimental | USB MP3 playback with stereo DSP audio, a virtual deck with live VFD and jog LEDs, and rear USB-B PC mode. [CDJ-400](#cdj-400) |
 
 <!-- feature-matrix:start -->
@@ -246,6 +247,27 @@ To restore the CDJ-850 analysis notes in a local Ghidra project, follow the
 
 </details>
 
+## CDJ-350
+
+<a href="docs/img/decks/cdj350-face.png"><img src="docs/img/decks/cdj350-face.png" alt="CDJ-350 virtual deck playing a USB track with the PLAY lamp lit" width="300"></a>
+<a href="docs/img/decks/cdj350.png"><img src="docs/img/decks/cdj350.png" alt="CDJ-350 playback display showing track and remaining time" width="420"></a>
+
+Use your own `C350MAIN.UPD` **v1.14** and a rekordbox USB export or a folder of
+music.
+
+```sh
+./setup.sh --model cdj350 --firmware path/to/C350MAIN.UPD
+./start.sh --model cdj350 --app
+```
+
+Hold **USB** for about one second, turn **SELECT** to **TRACK**, and press it
+to open the list. Select a track and press **PLAY/PAUSE**. **DISPLAY**
+switches between track info and the browser. The virtual deck shows the
+VFD and follows the firmware's panel lamps. Playback speed depends on the
+host CPU. See the [CDJ-350 notes](docs/cdj350.md) for panel controls and test
+details, and [CDJ-350 Mods](https://github.com/FruityLemonade/cdj-350-mods)
+for the browser firmware patcher.
+
 ## CDJ-400
 
 Use your own `CDJ400.HEX` **v1.33** and a virtual USB stick with an MP3.
@@ -288,7 +310,7 @@ for test results and current limitations.
 
 ## Quick start
 
-The CDJ-850 and CDJ-400 use model-specific setup commands. [Start the CDJ-850](#start-the-cdj-850) · [Start the CDJ-400](#cdj-400)
+See the model-specific setup instructions for [CDJ-850](#start-the-cdj-850), [CDJ-350](#cdj-350) and [CDJ-400](#cdj-400).
 
 **You will need** a recent multi-core CPU (see [Limits](#limits)), about 3 GB of
 disk for the build trees and the DSP module, Python 3.11 or newer, the update
@@ -367,6 +389,7 @@ The pages describe the CDJ-2000NXS2 unless they say otherwise.
   on this PC
 - [Mods](docs/mods.md): what each one does, patching and checking a real
   firmware update, adding a mod
+- [CDJ-350 notes](docs/cdj350.md) and [service manual reference](docs/cdj350-service-manual.md) cover firmware, panel controls and the VFD.
 - [CDJ-400 bring-up](docs/cdj400.md) and [service manual reference](docs/cdj400-service-manual.md) cover the ColdFire machine, USB, DSP and panel link.
 - [CDJ-850 reverse engineering & modding](docs/cdj850-modding.md): memory map,
   flash container, SCIF1 panel protocol, DSP56371 SHI/ESAI pipeline and mod hooks
