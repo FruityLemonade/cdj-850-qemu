@@ -279,7 +279,7 @@ def test_the_slider_of_a_player_without_a_measured_word_does_not_move(dark_app):
 
 
 def test_the_jog_and_slider_are_wired_where_they_were_measured():
-    measured = {"cdj850", "cdj2000nxs", "cdj2000", "xdj1000", "xdj1000mk2", "xdj700", "cdj900nxs", "cdj400"}  # the 400's counts per revolution are a guess
+    measured = {"cdj350", "cdj850", "cdj2000nxs", "cdj2000", "xdj1000", "xdj1000mk2", "xdj700", "cdj900nxs", "cdj400"}  # the 400's counts per revolution are a guess
     assert {m for m in FACE.available() if FACE.load(m).jog_counter} == measured
     assert {m for m in FACE.available() if FACE.load(m).slider_off is not None} == measured
 
@@ -913,5 +913,27 @@ def test_cdj400_jog_ring_and_indicators_follow_tx_frame():
         deck.tick(now)
         assert deck.jog_ring_layer is None
         assert not deck.indicator_layers
+    finally:
+        app.close()
+
+
+def test_cdj350_face_sends_button_reports_and_displays_play_lamp():
+    app = make_app("cdj350")
+    try:
+        deck = app.decks[0]
+        usb = deck.face.key_named("USB")
+        x0, y0, x1, y1 = usb.rect
+        hit = ((x0 + x1) * deck.scale / 2, (y0 + y1) * deck.scale / 2)
+        deck.down(hit)
+        deck.up(hit)
+        assert deck.sent[-2:] == ["0x16:1:0:hold", "0x16:1:0:rel"]
+
+        frame = bytearray(16)
+        frame[0] = 0x42
+        frame[9] = 0x90
+        deck.link.frame = bytes(frame)
+        deck.link.seen = time.monotonic()
+        deck.tick(time.monotonic())
+        assert {"POWER", "USB", "PLAY/PAUSE"} <= deck.lit
     finally:
         app.close()

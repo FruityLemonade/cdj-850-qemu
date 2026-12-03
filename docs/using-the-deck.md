@@ -29,6 +29,10 @@ supports the full keyboard table above (plus `1`–`4` for auto beat loops 1/2/4
 the virtual deck app (`./start.sh --model cdj850 --app`), and scripted panel
 events (`CDJ850_PANEL_SCRIPT`, see [CDJ-850](../README.md#cdj-850)).
 
+On the CDJ-350, hold `U` for USB, turn with `↑` and `↓`, select with
+`Enter`, and start or pause with `Space`. `M` switches INFO/BROWSE and
+`1` and `2` operate the BEAT LOOP / LOOP DIVIDE rocker.
+
 <a id="virtual-deck"></a>
 
 ## The virtual deck app

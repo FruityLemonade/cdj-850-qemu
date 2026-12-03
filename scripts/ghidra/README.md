@@ -7,6 +7,7 @@ inputs. The bundles contain annotation metadata only.
 | Bundle | Player and update | Programs |
 | --- | --- | --- |
 | `cdj850-annotations.json` | CDJ-850 v1.13 (`C850MAIN.UPD`) | boot loader, MAIN, all four DSP stages |
+| `cdj350-annotations.json` | CDJ-350 v1.14 (`C350MAIN.UPD`) | MAIN (see [the CDJ-350 notes](../../docs/cdj350.md)) |
 | `cdj400-annotations.json` | CDJ-400 v1.33 (`CDJ400.HEX`) | flash and MAIN (see [the CDJ-400 notes](../../docs/cdj400.md)) |
 
 1. Prepare your own firmware extracts. See the
@@ -21,6 +22,7 @@ inputs. The bundles contain annotation metadata only.
    | --- | --- | --- |
    | `boot.bin` | `SuperH:BE:32:SH-2A` | `00000000` |
    | CDJ-850 `main_unpacked.bin` | `SuperH:BE:32:SH-2A` | `0c000000` |
+   | CDJ-350 `main_unpacked.bin` | `SuperH:BE:32:SH-2A` | `0c000000` |
    | `dsp_seg*.bin` | `DSP56300:LE:24:default` | `P:000000` |
    | CDJ-400 `flash_cdj400.bin` | `68000:BE:32:Coldfire` | `00000000` |
    | CDJ-400 `main_unpacked.bin` | `68000:BE:32:Coldfire` | `31000000` |
